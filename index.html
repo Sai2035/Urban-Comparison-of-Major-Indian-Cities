@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Urban Analysis Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 85%;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+<h2>Urban Score Ranking</h2>
+<button onclick="loadData()">Load Data</button>
+<div class="table-wrapper">
+
+    
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Rank</th>
+            <th>City</th>
+            <th>Urban Score</th>
+            <th>Vegetation 2024 (%)</th>
+            <th>Built-up 2024 (%)</th>
+            <th>Water 2024 (%)</th>
+            <th>Vegetation Δ (2019→2024) (%)</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+</table>
+</div>
+<h2>Urban Sustainability Ranking (2019 vs 2024)</h2>
+<div class="table-wrapper" style="text-align:center;">
+    <button id="btnVegTable">Show Vegetation Table</button>
+    <button id="btnWaterTable">Show Water Table</button>
+    <button id="btnBuiltTable">Show Built-up Table</button>
+</div>
+
+<div class="tables-grid table-wrapper">
+    <div>
+        <h4>Vegetation Comparison</h4>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>City</th>
+                    <th>2015 (%)</th>
+                    <th>2024 (%)</th>
+                    <th>Δ (2024−2015)</th>
+                </tr>
+            </thead>
+            <tbody id="vegTableBody">
+                <tr><td colspan="4">Select a city and click Show Vegetation Table</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div>
+        <h4>Water Bodies Comparison</h4>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>City</th>
+                    <th>2015 (%)</th>
+                    <th>2024 (%)</th>
+                    <th>Δ (2024−2015)</th>
+                </tr>
+            </thead>
+            <tbody id="waterTableBody">
+                <tr><td colspan="4">Select a city and click Show Water Table</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div>
+        <h4>Built-up Comparison</h4>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>City</th>
+                    <th>2015 (%)</th>
+                    <th>2024 (%)</th>
+                    <th>Δ (2024−2015)</th>
+                </tr>
+            </thead>
+            <tbody id="builtTableBody">
+                <tr><td colspan="4">Select a city and click Show Built-up Table</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+<div id="mapSection" style="width:90%; margin: 20px auto;">
+    <h3>Interactive Maps: 2015 vs 2024</h3>
+    <div id="controls" style="margin-bottom:12px;">
+        <select id="citySelect">
+            <option value="">Select a city</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi">Delhi</option>
+        </select>
+        <button id="btnVeg">Compare Vegetation</button>
+        <button id="btnWater">Compare Water Bodies</button>
+        <button id="btnBuilt">Compare Built-Up Areas</button>
+        <button id="btnAll">View All</button>
+    </div>
+    <div class="map-grid">
+        <div class="map-card">
+            <h4>2015</h4>
+            <div id="mapLeft" style="height: 480px; border: 1px solid #ccc; border-radius: 8px; overflow: hidden;"></div>
+        </div>
+        <div class="map-card">
+            <h4>2024</h4>
+            <div id="mapRight" style="height: 480px; border: 1px solid #ccc; border-radius: 8px; overflow: hidden;"></div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
